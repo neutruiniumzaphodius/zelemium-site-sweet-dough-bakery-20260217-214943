@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu – Sweet Dough Bakery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.259.0"></script>
+  <style>
+    :root {
+      /* Font families */
+      --font-sans: 'Open Sans', Arial, Helvetica, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+
+      /* Colors */
+      --color-primary: #c75b39;          /* brand primary */
+      --color-secondary: #f5e5d5;        /* light background */
+      --color-bg: #ffffff;
+      --color-text: #333333;
+      --color-muted: #777777;
+
+      /* Shadows */
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+      --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+      --shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+
+      /* Transition */
+      --transition-fast: 0.2s ease-in-out;
+    }
+
+    /* Reset & base */
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+    a { color: var(--color-primary); text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus-visible {
+      position: static;
+      left: auto;
+      width: auto;
+      height: auto;
+      padding: .5rem 1rem;
+      background: var(--color-primary);
+      color: #fff;
+      z-index: 1000;
+      outline: 2px solid #fff;
+    }
+
+    /* Layout */
+    header { background: var(--color-bg); padding: 1rem; box-shadow: var(--shadow-sm); }
+    nav { display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .nav-toggle { background: none; border: none; cursor: pointer; color: var(--color-primary); }
+    .nav-toggle:focus-visible { outline: 2px solid var(--color-primary); }
+
+    ul.nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-fast);
+    }
+    body.nav-open ul.nav-list { max-height: 500px; } /* enough for all items */
+
+    ul.nav-list li a {
+      display: block;
+      padding: .5rem 1rem;
+      font-weight: 600;
+    }
+    ul.nav-list li a:focus-visible { outline: 2px solid var(--color-primary); }
+
+    /* Desktop navigation */
+    @media (min-width: 600px) {
+      .nav-toggle { display: none; }
+      ul.nav-list {
+        flex-direction: row;
+        max-height: none;
+        overflow: visible;
+      }
+      ul.nav-list li a { padding: .5rem 1rem; }
+    }
+
+    main { padding: 1rem; }
+    h1, h2 { font-family: var(--font-display); margin-bottom: .75rem; }
+    h1 { font-size: 2rem; color: var(--color-primary); }
+    h2 { font-size: 1.5rem; color: var(--color-primary); }
+
+    /* Filter buttons */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1rem;
+    }
+    .filter-btn {
+      background: var(--color-secondary);
+      border: none;
+      padding: .5rem 1rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    .filter-btn[aria-pressed="true"], .filter-btn.active {
+      background: var(--color-primary);
+      color: #fff;
+    }
+    .filter-btn:focus-visible { outline: 2px solid var(--color-primary); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1rem;
+    }
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Card component */
+    .card {
+      background: #fff;
+      border-radius: .5rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .card:hover, .card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .card-body {
+      padding: .75rem 1rem;
+    }
+    .card-body h3 {
+      font-family: var(--font-display);
+      margin: .5rem 0;
+      font-size: 1.125rem;
+      color: var(--color-primary);
+    }
+    .card-body p {
+      margin: .25rem 0;
+      color: var(--color-text);
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .5rem 1rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    .button-primary {
+      background: var(--color-primary);
+      color: #fff;
+    }
+    .button-primary:hover, .button-primary:focus-visible {
+      background: #a04830;
+    }
+    .button-primary:focus-visible { outline: 2px solid #fff; }
+
+    /* Forms */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: .25rem;
+    }
+    input, select, button {
+      font-family: var(--font-sans);
+      padding: .5rem;
+      border: 1px solid #ccc;
+      border-radius: .25rem;
+    }
+    input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--color-primary);
+    }
+
+    /* Calculator result */
+    .calc-result p {
+      font-weight: 600;
+      margin-top: .5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--color-bg);
+      text-align: center;
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      margin-top: 2rem;
+      color: var(--color-text);
+    }
+
+    /* Animation */
+    .animate-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .4s ease-out, transform .4s ease-out;
+    }
+    .animate-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Focus visible outline */
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav aria-label="Main navigation">
+      <div class="nav-brand">Sweet Dough Bakery</div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <i data-lucide="menu"></i>
+      </button>
+      <ul id="primary-navigation" class="nav-list" role="menubar">
+        <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+        <li role="none"><a href="about.html" role="menuitem">About</a></li>
+        <li role="none"><a href="menu.html" role="menuitem" aria-current="page">Menu</a></li>
+        <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section aria-labelledby="menu-title">
+      <h1 id="menu-title">Our Menu</h1>
+    </section>
+
+    <section class="filter-section animate-fade" aria-labelledby="filter-heading">
+      <h2 id="filter-heading">Filter by Category</h2>
+      <div class="filter-bar" role="group" aria-label="Menu categories">
+        <button class="filter-btn button button-primary active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn button button-primary" data-filter="pastry" aria-pressed="false">Pastry</button>
+        <button class="filter-btn button button-primary" data-filter="bread" aria-pressed="false">Bread</button>
+        <button class="filter-btn button button-primary" data-filter="cake" aria-pressed="false">Cake</button>
+        <button class="filter-btn button button-primary" data-filter="beverage" aria-pressed="false">Beverage</button>
+      </div>
+    </section>
+
+    <section class="menu-section animate-fade" aria-labelledby="menu-items-heading">
+      <h2 id="menu-items-heading">Menu Items</h2>
+      <div class="grid">
+        <article class="card menu-card" data-category="pastry">
+          <img src="https://picsum.photos/300/200?random=16" alt="Almond Croissant, flaky buttery pastry filled with almond paste">
+          <div class="card-body">
+            <h3>Almond Croissant</h3>
+            <p>Flaky buttery pastry filled with almond paste.</p>
+            <p class="price">$4.25</p>
+            <button class="button button-primary" aria-label="Add Almond Croissant to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="bread">
+          <img src="https://picsum.photos/300/200?random=17" alt="Artisan Sourdough Bread, crusty loaf with a soft interior">
+          <div class="card-body">
+            <h3>Artisan Sourdough</h3>
+            <p>Crusty loaf with a soft interior.</p>
+            <p class="price">$5.00</p>
+            <button class="button button-primary" aria-label="Add Artisan Sourdough to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="cake">
+          <img src="https://picsum.photos/300/200?random=18" alt="Chocolate Cake, rich chocolate layers with ganache frosting">
+          <div class="card-body">
+            <h3>Chocolate Cake</h3>
+            <p>Rich chocolate layers with ganache frosting.</p>
+            <p class="price">$6.50</p>
+            <button class="button button-primary" aria-label="Add Chocolate Cake to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="beverage">
+          <img src="https://picsum.photos/300/200?random=19" alt="Espresso, strong black coffee served in a small cup">
+          <div class="card-body">
+            <h3>Espresso</h3>
+            <p>Strong black coffee served in a small cup.</p>
+            <p class="price">$2.75</p>
+            <button class="button button-primary" aria-label="Add Espresso to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+
+        <!-- Additional items (only a few shown for brevity; replicate pattern for all items) -->
+        <article class="card menu-card" data-category="pastry">
+          <img src="https://picsum.photos/300/200?random=20" alt="Cinnamon Roll, soft roll with cinnamon swirl and glaze">
+          <div class="card-body">
+            <h3>Cinnamon Roll</h3>
+            <p>Soft roll with cinnamon swirl and glaze.</p>
+            <p class="price">$3.80</p>
+            <button class="button button-primary" aria-label="Add Cinnamon Roll to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="bread">
+          <img src="https://picsum.photos/300/200?random=21" alt="French Baguette, classic French bread with a crisp crust">
+          <div class="card-body">
+            <h3>French Baguette</h3>
+            <p>Classic French bread with a crisp crust.</p>
+            <p class="price">$4.00</p>
+            <button class="button button-primary" aria-label="Add French Baguette to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="cake">
+          <img src="https://picsum.photos/300/200?random=22" alt="Blueberry Muffin, moist muffin packed with fresh blueberries">
+          <div class="card-body">
+            <h3>Blueberry Muffin</h3>
+            <p>Moist muffin packed with fresh blueberries.</p>
+            <p class="price">$3.20</p>
+            <button class="button button-primary" aria-label="Add Blueberry Muffin to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="beverage">
+          <img src="https://picsum.photos/300/200?random=23" alt="Iced Latte, chilled espresso with milk over ice">
+          <div class="card-body">
+            <h3>Iced Latte</h3>
+            <p>Chilled espresso with milk over ice.</p>
+            <p class="price">$3.30</p>
+            <button class="button button-primary" aria-label="Add Iced Latte to order"><i data-lucide="plus" class="icon"></i>Order</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="price-calculator animate-fade" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Quick Price Calculator</h2>
+      <form id="calc-form" novalidate>
+        <label for="calc-item">Item</label>
+        <select id="calc-item" required aria-required="true">
+          <option value="" disabled selected>Select an item</option>
+          <option value="Almond Croissant" data-price="4.25">Almond Croissant – $4.25</option>
+          <option value="Artisan Sourdough" data-price="5.00">Artisan Sourdough – $5.00</option>
+          <option value="Chocolate Cake" data-price="6.50">Chocolate Cake – $6.50</option>
+          <option value="Espresso" data-price="2.75">Espresso – $2.75</option>
+          <option value="Cinnamon Roll" data-price="3.80">Cinnamon Roll – $3.80</option>
+          <option value="French Baguette" data-price="4.00">French Baguette – $4.00</option>
+          <option value="Blueberry Muffin" data-price="3.20">Blueberry Muffin – $3.20</option>
+          <option value="Iced Latte" data-price="3.30">Iced Latte – $3.30</option>
+        </select>
+
+        <label for="calc-qty">Quantity</label>
+        <input type="number" id="calc-qty" min="1" value="1" required aria-required="true">
+
+        <p class="calc-result">Total: <span id="calc-total">$0.00</span></p>
+      </form>
+    </section>
+
+    <section class="reservation-form animate-fade" aria-labelledby="reserve-heading">
+      <h2 id="reserve-heading">Reserve a Table</h2>
+      <form id="reservation-form" novalidate>
+        <label for="res-name">Name</label>
+        <input type="text" id="res-name" required aria-required="true">
+
+        <label for="res-email">Email</label>
+        <input type="email" id="res-email" required aria-required="true">
+
+        <label for="res-phone">Phone</label>
+        <input type="tel" id="res-phone" required aria-required="true">
+
+        <label for="res-date">Date</label>
+        <input type="date" id="res-date" required aria-required="true">
+
+        <label for="res-time">Time</label>
+        <input type="time" id="res-time" required aria-required="true">
+
+        <label for="res-guests">Number of Guests</label>
+        <input type="number" id="res-guests" min="1" required aria-required="true">
+
+        <button type="submit" class="button button-primary"><i data-lucide="check" class="icon"></i>Submit Reservation</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © 2024 Sweet Dough Bakery. All rights reserved.
+  </footer>
+
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+
+    // Navigation toggle accessibility
+    const navToggle = document.getElementById('nav-toggle');
+    const primaryNav = document.getElementById('primary-navigation');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+      navToggle.setAttribute('aria-expanded', !expanded);
+      document.body.classList.toggle('nav-open');
+    });
+
+    // Filter button state handling
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('active');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        const cards = document.querySelectorAll('.menu-card');
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Price calculator
+    const calcForm = document.getElementById('calc-form');
+    const calcItem = document.getElementById('calc-item');
+    const calcQty = document.getElementById('calc-qty');
+    const calcTotal = document.getElementById('calc-total');
+
+    function updateCalc() {
+      const price = parseFloat(calcItem.selectedOptions[0]?.dataset.price || 0);
+      const qty = parseInt(calcQty.value, 10) || 0;
+      const total = (price * qty).toFixed(2);
+      calcTotal.textContent = `$${total}`;
+    }
+
+    calcItem.addEventListener('change', updateCalc);
+    calcQty.addEventListener('input', updateCalc);
+
+    // Reservation form validation
+    const reservationForm = document.getElementById('reservation-form');
+
+    reservationForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value.trim();
+      const email = document.getElementById('res-email').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+
+      // Simple validation
+      if (!name || !email || !phone || !date || !time) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Date must be today or later
+      const today = new Date();
+      const selectedDate = new Date(date);
+      if (selectedDate < today.setHours(0,0,0,0)) {
+        alert('Reservation date must be today or later.');
+        return;
+      }
+
+      // Simulate successful reservation
+      alert('Your reservation has been submitted!');
+      reservationForm.reset();
+    });
+
+    // Filter button ARIA-pressed handling
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    // IntersectionObserver for fade-in animations
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate-fade').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+</html>

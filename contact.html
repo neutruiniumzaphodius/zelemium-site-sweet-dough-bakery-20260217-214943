@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us – Sweet Dough Bakery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; font-size:100%; }
+    body {
+      font-family: "Open Sans", Helvetica, Arial, sans-serif;
+      background:#F9F3EA;
+      color:#333333;
+      line-height:1.5;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    img,svg,iframe,video,canvas { display:block; max-width:100%; height:auto; }
+    button { cursor:pointer; border:none; background:none; font:inherit; }
+    a { text-decoration:none; color:inherit; }
+    ul,ol { list-style:none; }
+    /* Design Tokens */
+    :root{
+      --color-primary:#E07363;
+      --color-secondary:#D4C495;
+      --color-bg:#F9F3EA;
+      --color-card:#FFFFFF;
+      --color-text:#333333;
+      --radius-btn:8px;
+      --radius-card:12px;
+      --spacing-4:4px;
+      --spacing-8:8px;
+      --spacing-12:12px;
+      --spacing-16:16px;
+      --spacing-24:24px;
+      --spacing-32:32px;
+      --spacing-48:48px;
+      --spacing-64:64px;
+      --shadow-elev-1:0 2px 6px rgba(0,0,0,0.08);
+      --shadow-elev-2:0 4px 12px rgba(0,0,0,0.12);
+      --font-heading:"Playfair Display", Georgia, serif;
+      --font-body:"Open Sans", Helvetica, Arial, sans-serif;
+      --transition:all 0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    h1,h2,h3,h4{
+      font-family:var(--font-heading);
+      line-height:1.2;
+      margin-bottom:var(--spacing-16);
+      color:var(--color-primary);
+    }
+    h1{font-size:clamp(2rem,6vw,3.5rem);}
+    h2{font-size:clamp(1.75rem,5vw,2.75rem);}
+    h3{font-size:clamp(1.5rem,4vw,2.25rem);}
+    p{font-size:clamp(1rem,2.5vw,1.125rem);margin-bottom:var(--spacing-16);}
+    /* Skip Link */
+    .skip-link{
+      position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip-link:focus{
+      left:var(--spacing-16); top:var(--spacing-16);
+      background:#000; color:#fff; padding:var(--spacing-8);
+      z-index:1000; width:auto; height:auto;
+    }
+    /* Header & Nav */
+    header{
+      background:#fff; padding:var(--spacing-16) var(--spacing-16);
+      box-shadow:var(--shadow-elev-1);
+      position:sticky; top:0; z-index:10;
+    }
+    .nav-container{
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo{
+      font-family:var(--font-heading); font-weight:700; font-size:1.5rem; color:var(--color-primary);
+    }
+    nav ul{
+      display:flex; gap:var(--spacing-32);
+    }
+    nav a{
+      font-weight:600; color:#000;
+    }
+    nav a.active{color:var(--color-primary);}
+    .nav-toggle{
+      display:none; background:none; color:var(--color-primary);
+    }
+    .nav-toggle i{width:24px;height:24px;}
+    @media (max-width:640px){
+      .nav-toggle{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px;}
+      nav ul{
+        position:absolute; top:100%; right:0; background:#fff; flex-direction:column; width:200px;
+        padding:var(--spacing-16); gap:var(--spacing-12); box-shadow:var(--shadow-elev-2);
+        transform:scaleY(0); transform-origin:top; transition:transform 0.3s ease;
+      }
+      body.nav-open nav ul{transform:scaleY(1);}
+    }
+    /* Buttons */
+    .button{
+      display:inline-flex; align-items:center; justify-content:center; gap:var(--spacing-8);
+      padding:var(--spacing-12) var(--spacing-24);
+      border-radius:var(--radius-btn);
+      font-weight:600; font-family:var(--font-body);
+      cursor:pointer; text-decoration:none; transition:var(--transition);
+    }
+    .button-primary{
+      background:var(--color-primary); color:#fff;
+    }
+    .button-primary:hover,
+    .button-primary:focus-visible{
+      background:#C96558; box-shadow:var(--shadow-elev-2);
+    }
+    .button-secondary{
+      background:var(--color-secondary); color:#333;
+    }
+    .button-secondary:hover,
+    .button-secondary:focus-visible{
+      background:#C1B381; box-shadow:var(--shadow-elev-2);
+    }
+    .button:focus-visible{outline:2px solid var(--color-primary); outline-offset:2px;}
+    /* Form */
+    .form-group{
+      margin-bottom:var(--spacing-24);
+    }
+    label{
+      display:block; margin-bottom:var(--spacing-8);
+      font-weight:600;
+    }
+    input, textarea{
+      width:100%; padding:var(--spacing-12);
+      border:1px solid #DDD; border-radius:var(--radius-btn);
+      font-family:var(--font-body); font-size:1rem;
+    }
+    input:focus, textarea:focus{
+      outline:none; border-color:var(--color-primary);
+      box-shadow:0 0 0 3px rgba(224,115,99,0.2);
+    }
+    .error-msg{
+      color:#D8000C; font-size:0.875rem; margin-top:var(--spacing-8);
+    }
+    .success-msg{
+      color:#4F8A10; font-size:1rem; margin-top:var(--spacing-16);
+    }
+    /* Sections */
+    main{flex:1;}
+    section{padding:var(--spacing-48) var(--spacing-16); max-width:1200px; margin:auto;}
+    .hero{
+      position:relative; overflow:hidden; border-radius:var(--radius-card);
+      box-shadow:var(--shadow-elev-1);
+    }
+    .hero img{width:100%; height:auto; display:block;}
+    .hero .overlay{
+      position:absolute; inset:0; background:rgba(224,115,99,0.6);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      color:#fff; text-align:center; padding:var(--spacing-32);
+    }
+    .grid{
+      display:grid; gap:var(--spacing-32);
+    }
+    .grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+    .card{
+      background:var(--color-card); border-radius:var(--radius-card);
+      box-shadow:var(--shadow-elev-1); padding:var(--spacing-24);
+      transition:var(--transition);
+    }
+    .card:hover,.card:focus-visible{box-shadow:var(--shadow-elev-2);}
+    .animate-fade{opacity:0; transform:translateY(20px); transition:opacity 0.6s ease-out, transform 0.6s ease-out;}
+    .animate-fade.visible{opacity:1; transform:none;}
+    /* Map */
+    .map-wrapper{
+      position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-card);
+      box-shadow:var(--shadow-elev-1);
+    }
+    .map-wrapper iframe{
+      position:absolute; inset:0; width:100%; height:100%; border:0;
+    }
+    /* Footer */
+    footer{
+      background:#fff; padding:var(--spacing-24) var(--spacing-16);
+      text-align:center; font-size:0.875rem;
+    }
+    /* Focus Visible */
+    :focus-visible{outline:2px solid var(--color-primary); outline-offset:2px;}
+    /* Animations */
+    .animate-fade{opacity:0; transform:translateY(20px);}
+    .animate-fade.visible{opacity:1; transform:none;}
+  </style>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main-content">Skip to main content</a>
+
+  <header role="banner">
+    <div class="nav-container">
+      <a href="/" class="logo">Sweet Dough Bakery</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <nav id="primary-navigation" role="navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero animate-fade">
+      <img src="https://picsum.photos/1200/400?random=1" alt="A warm, inviting bakery interior with fresh pastries on display">
+      <div class="overlay">
+        <h1>We’d Love to Hear From You</h1>
+        <p>Whether you have a question, a special request, or just want to say hello, drop us a line.</p>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="animate-fade">
+      <h2>Contact Us</h2>
+      <form id="contact-form" novalidate aria-labelledby="contact-form-heading">
+        <div class="form-group">
+          <label for="name">Your Name<span aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-error">
+          <div id="name-error" class="error-msg" aria-live="assertive"></div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address<span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" required aria-required="true" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" aria-describedby="email-error">
+          <div id="email-error" class="error-msg" aria-live="assertive"></div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message<span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required aria-required="true" minlength="10" aria-describedby="message-error"></textarea>
+          <div id="message-error" class="error-msg" aria-live="assertive"></div>
+        </div>
+        <button type="submit" class="button button-primary">
+          <i data-lucide="send"></i> Send Message
+        </button>
+        <div id="form-feedback" class="success-msg" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Map Section -->
+    <section class="animate-fade">
+      <h2>Our Location</h2>
+      <div class="map-wrapper">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019299506887!2d-122.40137428468179!3d37.78583477975662!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085808c5e8d5b7f%3A0x4a5c8e3d8d2c9b5c!2sSan%20Francisco%20City%20Hall!5e0!3m2!1sen!2sus!4v1618301234567!5m2!1sen!2sus" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- Business Hours -->
+    <section class="animate-fade">
+      <h2>Business Hours</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Opening Hours</h3>
+          <p>Monday – Friday: 7:00 AM – 7:00 PM</p>
+          <p>Saturday: 8:00 AM – 5:00 PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+        <div class="card">
+          <h3>Contact Details</h3>
+          <p><strong>Phone:</strong> <a href="tel:+1234567890">+1 (234) 567‑890</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@sweetdoughbakery.com">info@sweetdoughbakery.com</a></p>
+          <p><strong>Address:</strong> 123 Bakery Lane, Sweet City, SC 12345</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2024 Sweet Dough Bakery. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        const expanded = document.body.classList.toggle('nav-open');
+        navToggle.setAttribute('aria-expanded', expanded);
+      });
+    }
+
+    // IntersectionObserver for fade‑in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold:0.1});
+    document.querySelectorAll('.animate-fade').forEach(el => observer.observe(el));
+
+    // Form validation with custom messages
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Clear previous messages
+      feedback.textContent = '';
+      const name = form.elements.name;
+      const email = form.elements.email;
+      const message = form.elements.message;
+      let valid = true;
+
+      // Name validation
+      if (!name.value.trim()) {
+        setError(name, 'Please enter your name.');
+        valid = false;
+      } else {
+        clearError(name);
+      }
+
+      // Email validation
+      if (!email.value.trim()) {
+        setError(email, 'Please enter your email address.');
+        valid = false;
+      } else if (!email.checkValidity()) {
+        setError(email, 'Please enter a valid email address.');
+        valid = false;
+      } else {
+        clearError(email);
+      }
+
+      // Message validation
+      if (!message.value.trim()) {
+        setError(message, 'Please enter a message.');
+        valid = false;
+      } else if (message.value.trim().length < 10) {
+        setError(message, 'Message must be at least 10 characters.');
+        valid = false;
+      } else {
+        clearError(message);
+      }
+
+      if (valid) {
+        feedback.textContent = 'Thank you! Your message has been sent.';
+        feedback.className = 'success-msg';
+        form.reset();
+      }
+    });
+
+    function setError(field, message) {
+      const errorEl = field.nextElementSibling;
+      if (errorEl && errorEl.classList.contains('error-msg')) {
+        errorEl.textContent = message;
+      } else {
+        const span = document.createElement('div');
+        span.className = 'error-msg';
+        span.textContent = message;
+        field.parentNode.insertBefore(span, field.nextSibling);
+      }
+      field.setAttribute('aria-invalid','true');
+    }
+
+    function clearError(field) {
+      const errorEl = field.nextElementSibling;
+      if (errorEl && errorEl.classList.contains('error-msg')) {
+        errorEl.textContent = '';
+      }
+      field.removeAttribute('aria-invalid');
+    }
+
+    // Initialize icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
